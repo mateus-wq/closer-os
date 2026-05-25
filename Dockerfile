@@ -6,7 +6,9 @@
 FROM node:20-alpine AS deps
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+# npm install (não ci): tolera lockfile gerado em outra plataforma e resolve
+# as deps nativas certas pra Alpine/Linux no momento do build.
+RUN npm install --no-audit --no-fund
 
 FROM node:20-alpine AS builder
 WORKDIR /app
